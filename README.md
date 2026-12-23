@@ -10,13 +10,13 @@ Two one-sentence prompts, each done three ways by Claude Opus 5.6: no brief and 
 
 [![Three versions of a social app, side by side](examples/social-app-preview.jpg)](examples/social-app.mp4)
 
-[Watch the MP4](examples/social-app.mp4)
+[Watch the MP4](examples/social-app.mp4) or [try the full-process version](https://rjmahesh.github.io/founding-designer/examples/social-app/)
 
 **"Design a desktop note-taking app."**
 
 [![Three versions of a notes app, side by side](examples/notes-app-preview.jpg)](examples/notes-app.mp4)
 
-[Watch the MP4](examples/notes-app.mp4)
+[Watch the MP4](examples/notes-app.mp4) or [try the full-process version](https://rjmahesh.github.io/founding-designer/examples/notes-app/)
 
 ## How it works
 
@@ -48,7 +48,7 @@ None. It works best when the model can browse the web, render images and start a
 | --- | --- |
 | `SKILL.md` | The process Claude follows |
 | `founding-designer.skill` | The same skill, packaged for upload |
-| `examples/` | Both comparisons as MP4s, with preview stills |
+| `examples/` | Both comparisons as MP4s with preview stills, and the two working prototypes |
 
 ## License
 
