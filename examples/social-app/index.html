@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Social app, brief and process</title><meta name="description" content="A working prototype of a photo-sharing iPhone app for a small group of close friends. It opens on the camera, with friends' photos from today along the bottom. Photos are glossy inflated cushions that squash when touched, on bright orange, with chrome buttons that mirror the camera. Swipe up for everyone's day, press the round button to share."><link rel="preload" as="image" href="me.jpg"><link rel="preload" as="image" href="bur2.jpg"><link rel="preload" as="image" href="cow.jpg"><link rel="preload" as="image" href="cow2.jpg"><link rel="preload" as="image" href="don.jpg"><link rel="preload" as="image" href="dog.jpg"><link rel="preload" as="image" href="teo.jpg"><link rel="preload" as="image" href="teo2.jpg"><link rel="preload" as="image" href="teo3.jpg"><link rel="preload" as="image" href="pine.jpg"><link rel="preload" as="image" href="horse.jpg"><link rel="preload" as="image" href="cat.jpg"><link rel="preload" as="image" href="bird.jpg"><link rel="preload" as="image" href="pup.jpg"><link rel="preload" as="image" href="env.webp">
+<style>
+@font-face{font-family:CC;src:url(cc.woff2)}
+@font-face{font-family:HG;src:url(hg.woff2);font-weight:100 900}
+*{margin:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:#ff4a12;overscroll-behavior:none}
+.s{position:absolute;left:50%;top:50%;width:390px;height:844px;transform:translate(-50%,-50%) scale(var(--k,1));overflow:hidden;background:#ff4a12;-webkit-user-select:none;user-select:none}
+.desk,.desk body{background:#e9e9e9}
+.desk .s{border-radius:54px;box-shadow:0 0 0 9px #161616,0 0 0 10.500px #3b3b3b,0 30px 60px -10px rgba(0,0,0,.28),0 80px 140px -30px rgba(0,0,0,.35)}
+.desk .isl{display:block}.isl{display:none;position:absolute;left:50%;top:11px;width:120px;height:34px;margin-left:-60px;border-radius:20px;background:#000;pointer-events:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;opacity:0}
+.ready canvas{opacity:1}
+.st{position:absolute;inset:0 0 auto;padding:19px 30px 0 40px;display:flex;justify-content:space-between;font:700 16px/1 HG;color:#fff;pointer-events:none}
+.today{position:absolute;left:0;top:0;border:0;background:none;color:#fff;font:23px/1 CC;padding:10px 12px;transform-origin:0 0;transform:translate(14px,648px);transition:transform .5s cubic-bezier(.3,1.3,.5,1);cursor:pointer;display:flex;align-items:center;gap:7px}
+.today svg{transition:transform .4s,opacity .2s}.today:focus-visible{outline:3px solid #fff;border-radius:14px}
+[data-mode=wall] .today,[data-mode=never] .today{transform:translate(8px,54px) scale(1.6)}
+[data-mode=wall] .today svg{transform:rotate(180deg) scale(.7);opacity:.9}[data-mode=never] .today svg{opacity:0}
+[data-mode=day] .today{transform:translate(8px,-60px) scale(1.72)}
+.today b{font-weight:400}.today .n{display:none}[data-mode=never] .today .n{display:inline}[data-mode=never] .today .t{display:none}[data-mode=never] .today{pointer-events:none}
+.hi{position:absolute;bottom:8px;left:50%;width:136px;height:5px;margin-left:-68px;border-radius:3px;background:#fff;pointer-events:none}
+.keys button{position:absolute;pointer-events:none;border:0;background:none;color:transparent;font-size:1px;overflow:hidden;border-radius:24px}
+.keys button:focus-visible{outline:4px solid #fff;outline-offset:-6px}
+.no{display:none;position:absolute;inset:0;place-items:center;font:700 17px HG;color:#fff}.no3d .no{display:grid}
+@media(prefers-reduced-motion:reduce){.today,.today svg{transition:none}}
+</style></head><body><main class="s"><canvas></canvas><div class="keys"></div>
+<button class="today"><b class="t">Today</b><b class="n">Never sent</b><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.500l5-5 5 5"/></svg></button>
+<div class="isl"></div>
+<div class="st"><span>14:02</span><svg width="68" height="13" viewBox="0 0 68 13" fill="#fff" aria-hidden="true"><rect y="8" width="3" height="5" rx=".8"/><rect x="5" y="5.500" width="3" height="7.500" rx=".8"/><rect x="10" y="3" width="3" height="10" rx=".8"/><rect x="15" width="3" height="13" rx=".8"/><path d="M32 2.200c2.900 0 5.500 1.100 7.400 3l1.300-1.400A12.300 12.300 0 0 0 32 .2c-3.400 0-6.500 1.400-8.700 3.600l1.300 1.400c1.900-1.900 4.500-3 7.400-3zm0 4.300c1.700 0 3.200.7 4.300 1.800l1.300-1.400A8 8 0 0 0 32 4.500a8 8 0 0 0-5.600 2.400l1.300 1.400A6 6 0 0 1 32 6.500zm0 6.300 2.700-2.900a3.800 3.800 0 0 0-5.400 0z"/><rect x="45.500" y=".5" width="19" height="12" rx="3.500" fill="none" stroke="#fff" opacity=".55"/><rect x="47" y="2" width="14" height="9" rx="2.200"/><rect x="65.500" y="4.500" width="1.700" height="4" rx=".8" opacity=".6"/></svg></div>
+<i class="hi"></i><div class="no">This one needs WebGL</div></main>
+<script>const fit=()=>{const d=innerWidth>520;document.documentElement.classList.toggle('desk',d);document.documentElement.style.setProperty('--k',d?Math.min(1.15,(innerHeight-70)/844):Math.min(innerWidth/390,innerHeight/844))};fit();addEventListener('resize',fit);window.ASSETS={"photos": {"me": {"src": "me.jpg", "fx": 0.564, "fy": 0.5}, "bur2": {"src": "bur2.jpg", "fx": 0.5, "fy": 0.5}, "cow": {"src": "cow.jpg", "fx": 0.42, "fy": 0.5}, "cow2": {"src": "cow2.jpg", "fx": 0.5, "fy": 0.5}, "don": {"src": "don.jpg", "fx": 0.55, "fy": 0.5}, "dog": {"src": "dog.jpg", "fx": 0.55, "fy": 0.5}, "teo": {"src": "teo.jpg", "fx": 0.55, "fy": 0.5}, "teo2": {"src": "teo2.jpg", "fx": 0.45, "fy": 0.45}, "teo3": {"src": "teo3.jpg", "fx": 0.38, "fy": 0.35}, "pine": {"src": "pine.jpg", "fx": 0.5, "fy": 0.4}, "horse": {"src": "horse.jpg", "fx": 0.55, "fy": 0.45}, "cat": {"src": "cat.jpg", "fx": 0.42, "fy": 0.42}, "bird": {"src": "bird.jpg", "fx": 0.45, "fy": 0.5}, "pup": {"src": "pup.jpg", "fx": 0.66, "fy": 0.4}}, "env": "env.webp"}</script>
+<script src="app.js"></script></body></html>
